@@ -1,9 +1,17 @@
 # Keywords and the loop
 
+## What a Keyword is
+
+A **Keyword** is the word you type in the bar to pick a Script: press ⌃⌘K, type `youtube`, press ↩.
+Each Script has one canonical Keyword, set in its `keyword` field, and may answer to shorter ones
+listed in `other_keywords`. The canonical Keyword also names the Script outside the bar: its file is
+`src/scripts/<keyword>.gleam`, its tests are `test/<keyword>_test.gleam`, and the CLI takes it, as
+in `Starkit run <keyword>`.
+
 ## What a Keyword may be
 
-A **Keyword** is a Gleam module name, so `src/scripts/daily_notes.gleam` answers to `daily_notes`:
-lowercase letters, digits and underscores, starting with a letter. That one is _canonical_.
+The canonical Keyword is a Gleam module name, so `src/scripts/daily_notes.gleam` answers to
+`daily_notes`: lowercase letters, digits and underscores, starting with a letter.
 
 `other_keywords` are shorthand typed in the same field (`yt` for `youtube`). They are not file
 names, so they may be anything you would type.
