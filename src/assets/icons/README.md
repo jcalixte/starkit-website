@@ -5,7 +5,7 @@ Reusable in-app icons. Source: https://tabler.io/icons (outline variant by defau
 ## Add an icon
 
 1. Find the icon on https://tabler.io/icons, click it, copy the SVG (or download).
-2. Save it here as `<slug>.svg` — same slug Tabler uses (`bolt.svg`, `qrcode.svg`).
+2. Save it here as `<slug>.svg`, with the slug Tabler uses (`bolt.svg`, `qrcode.svg`).
 3. Keep `stroke="currentColor"` in the SVG so colour follows Tailwind classes.
 
 ## Use an icon
@@ -16,7 +16,7 @@ Static colour (cheapest, no extra component):
 <img src="@/assets/icons/bolt.svg" alt="" class="size-5" />
 ```
 
-Dynamic colour (needs `currentColor` to flow through — paste the SVG inline as a component):
+Dynamic colour needs `currentColor` to flow through, so paste the SVG inline as a component:
 
 ```vue
 <template>
