@@ -11,7 +11,7 @@ import { createHighlighter } from "shiki"
 
 const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark"],
-  langs: ["gleam", "bash", "shell", "json", "toml", "swift", "markdown"],
+  langs: ["gleam", "bash", "shell", "json", "toml", "swift", "markdown", "kdl"],
 })
 
 export default defineConfig({
