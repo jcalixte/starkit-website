@@ -37,24 +37,20 @@ Scripts, builds them, and turns on Start at Login.
 
 ## Get it on Linux
 
-Linux has no bar. You bind each Script to a key in your compositor, and the Script takes whatever is
+Linux has no bar. Each Script gets a key of its own in your compositor, and the Script takes whatever is
 on the clipboard as its Input. Only `link` and `youtube` run there for now, because the Linux Shelf
 performs `Paste` and `Notify` but none of the other Effects.
 
 ```sh
-git clone https://github.com/jcalixte/starkit && cd starkit
-./scripts/install-pond.sh
+curl -fsSL https://git.apoena.dev/api/v1/repos/julien/starkit/raw/scripts/install-pond.sh | bash
 ```
 
-The installer seeds `~/.starkit`, builds the Scripts and puts `starkit` in `~/.local/bin`. Then bind
-the keys in `~/.config/niri/config.kdl`:
-
-```kdl
-binds {
-    Mod+Alt+Y { spawn "starkit" "run" "youtube"; }
-    Mod+Alt+L { spawn "starkit" "run" "link"; }
-}
-```
+It downloads Starkit into a temporary directory, seeds `~/.starkit`, builds the Scripts and puts
+`starkit` in `~/.local/bin`. It then binds `youtube` to Super+Alt+Y and `link` to Super+Alt+L inside
+the `binds` block of `~/.config/niri/config.kdl`, after saving the old file as
+`config.kdl.before-starkit`. If one of those keys is already yours, that binding is skipped and the
+installer prints the line to add with a key of your choice. If niri rejects the edited file, the old
+one is put back. From a clone, `./scripts/install-pond.sh` does the same without the download.
 
 To use one, copy a URL, put the cursor where the note should go, and press the key. Failures show up
 as notifications that expire on their own. To try a Script from a terminal first, add `--dry-run`:
