@@ -1,7 +1,6 @@
 # The Effects
 
-An **Effect** is something a Script asks the Shelf to do. The Shelf performs them in the order you
-list them.
+An **Effect** is something a Script asks the Shelf to do.
 
 | Effect             | Does                                                                                                | Worth knowing                                                                                                                                                           |
 | ------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
