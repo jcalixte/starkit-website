@@ -13,7 +13,7 @@ const isFullWidth = computed(() => route.path === "/" || route.path === "/404")
 const pageTitle = computed(() => findPage(route.path)?.text)
 
 useHead({
-  title: computed(() => (pageTitle.value ? `${pageTitle.value} — ${site.title}` : site.title)),
+  title: computed(() => (pageTitle.value ? `${pageTitle.value} | ${site.title}` : site.title)),
   meta: [
     { name: "description", content: site.description },
     { name: "theme-color", content: "#8ca9ff" },
@@ -48,8 +48,8 @@ useHead({
         class="max-w-6xl mx-auto px-4 lg:px-6 py-8 text-sm opacity-70 flex flex-wrap gap-2 justify-between"
       >
         <p>
-          MIT licensed. The compile-checked truth is
-          <code>src/starkit.gleam</code>.
+          MIT licensed. Where this site and
+          <code>src/starkit.gleam</code> disagree, the code is right.
         </p>
         <p>© Julien Calixte</p>
       </div>

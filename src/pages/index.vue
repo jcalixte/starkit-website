@@ -5,21 +5,21 @@ const features = [
   {
     title: "One module, one contract",
     details:
-      "A Script is a Gleam module in ~/.starkit/src/scripts/ exporting pub fn script(). It turns an Input and a Context into a list of Effects. Nothing else is asked of it.",
+      "A Script is a Gleam module in ~/.starkit/src/scripts/ exporting pub fn script(). It turns an Input and a Context into a list of Effects.",
     link: "/guide/your-first-script",
     linkText: "The shape",
   },
   {
-    title: "Six Effects, no escape hatch",
+    title: "Six Effects reach the machine",
     details:
-      "Open, Browse, Kill, Copy, Paste, Notify. A Script decides what should happen; the Shelf decides how, and is the only side permitted to touch the machine.",
+      "Open, Browse, Kill, Copy, Paste, Notify. A Script decides what should happen and the Shelf carries it out. Only the Shelf touches the machine.",
     link: "/guide/effects",
     linkText: "What each one does",
   },
   {
-    title: "Save is the whole flow",
+    title: "Save and it is in the bar",
     details:
-      "The Watcher rewrites the registry and rebuilds within about 200 ms. A broken Script is refused by name and leaves the others running.",
+      "The Watcher rewrites the registry and rebuilds within about 200 ms. A Script that fails to compile is refused by name, and the others keep running.",
     link: "/guide/keywords",
     linkText: "The loop",
   },
