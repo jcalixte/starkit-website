@@ -1,17 +1,17 @@
 # Your first Script
 
 A **Script** is one Gleam module in `~/.starkit/src/scripts/`. It turns an **Input** and a
-**Context** into a list of **Effects**. It decides _what_ should happen; the **Shelf** decides
-_how_, and is the only side permitted to touch the machine.
+**Context** into a list of **Effects**. It decides _what_ should happen and the **Shelf** carries it
+out. Only the Shelf touches the machine.
 
 ## Create the file
 
-From the bar: ⌃⌘K, type a name nothing answers to, and the `Create` row writes the file from the
-template and opens it in your editor. Or from a terminal:
+From the bar, press ⌃⌘K and type a name no Script answers to. The `Create` row writes the file from
+the template and opens it in your editor. Or from a terminal:
 
 ```sh
 Starkit create hello   # writes src/scripts/hello.gleam if absent, then opens it
-Starkit edit hello     # opens it; refuses rather than writing a template over the question
+Starkit edit hello     # opens it, and fails if it does not exist yet
 Starkit delete hello   # moves it and its test suite to the Trash
 ```
 
@@ -52,7 +52,7 @@ Returning `[]` is legitimate: the seeded `work.gleam` is exactly that until you 
 Replace the empty list with one `Notify`, and import it by name while you are there:
 
 ```gleam
-//// Says hello, and nothing else.
+//// Says hello.
 
 import starkit.{type Script, Decides, Notify, Script}
 
@@ -69,14 +69,14 @@ pub fn script() -> Script {
 ```
 
 Save. The Watcher rewrites `src/registry.gleam` and rebuilds within about 200 ms, so `hello` is in
-the bar by the next ⌃⌘K. There is no build step to run and nothing to register by hand.
+the bar by the next ⌃⌘K.
 
 ## The contract
 
-`pub fn script() -> Script` is the whole of it. The registry finds a Script by file name and nothing
-else, so the function name and its visibility are not yours to change.
+Every Script exports `pub fn script() -> Script`. The registry finds a Script by its file name alone
+and calls that function, so keep its name and keep it public.
 
-Two constructors, and you want `Script` unless you reach the network:
+There are two constructors. Use `Script` unless you reach the network:
 
 | Constructor | `run` returns           | For                                                              |
 | ----------- | ----------------------- | ---------------------------------------------------------------- |
@@ -92,12 +92,12 @@ The fields are the same for both:
 | `other_keywords` | Shorthand this Script also answers to, like `["yt"]`. `[]` is the normal case             |
 | `needs`          | The [Context](/guide/input-and-context) slices the Shelf should gather before running you |
 | `asks`           | `Decides`, or `Asks(for:)` to get a line of [Input](/guide/input-and-context) first       |
-| `run`            | `fn(String, Context) -> List(Effect)` — the decision itself                               |
+| `run`            | `fn(String, Context) -> List(Effect)`, the decision itself                                |
 
 ## Something worth running
 
-Two `Open`s in the order you want them, the last one frontmost. This is `work.gleam` with its list
-filled in:
+List the `Open`s in the order you want them. The last one ends up frontmost. This is `work.gleam`
+with its list filled in:
 
 ```gleam
 //// Opens everything you need for a working day.
@@ -122,6 +122,6 @@ Try it from a terminal before you trust it to the bar:
 Starkit run work --dry-run   # prints the Effects, performs none
 ```
 
-`--dry-run` is the debugging path and is kept permanently.
+`--dry-run` is the supported way to debug a Script.
 
 Next: [the Effects](/guide/effects) it can ask for.

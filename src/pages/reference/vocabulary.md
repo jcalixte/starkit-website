@@ -1,9 +1,8 @@
 # The Vocabulary
 
-Everything `starkit.gleam` exports. This module is the whole interface between a Script and the
-Shelf: a Script decides _what_ should happen by returning Effects, the Shelf decides _how_, and
-nothing else crosses the boundary. Every capability the Shelf holds is a permission somebody had to
-grant once, which is why there is no escape hatch.
+Everything `starkit.gleam` exports. A Script and the Shelf talk only through this module: the Script
+returns Effects to say _what_ should happen, and the Shelf decides _how_. Each capability the Shelf
+holds is a permission someone granted once, so a Script has no way around the module.
 
 It is vendored into `~/.starkit` and overwritten on every install. Do not edit it there.
 
@@ -22,8 +21,8 @@ pub type Effect {
 }
 ```
 
-`Browse` takes a whole URL, scheme and all, and Refuses a bare name rather than opening it as a
-relative path — an application by name is an `Open`. `Copy` is the clipboard write a `Paste`
+`Browse` takes a whole URL, scheme and all. It Refuses a bare name rather than opening it as a
+relative path; to bring up an application by name, use `Open`. `Copy` is the clipboard write a `Paste`
 performs, without the keystroke, so it needs no Accessibility grant.
 
 ## `Need`
@@ -47,13 +46,13 @@ pub type Context {
 }
 ```
 
-Fields for undeclared Needs hold their empty value rather than being absent, so a Script that forgot
-to declare a Need sees nothing rather than failing to compile.
+Fields for undeclared Needs hold their empty value, so a Script that forgot to declare a Need still
+compiles and sees nothing.
 
 ## `Asking`
 
-Whether a Script asks the person for something before it can decide. Declared rather than inferred,
-because the Shelf has to know before the Script runs.
+Whether a Script asks the person for something before it can decide. It is declared rather than
+inferred because the Shelf needs to know before the Script runs.
 
 ```gleam
 pub type Asking {
@@ -89,15 +88,15 @@ pub type Script {
 }
 ```
 
-`run` receives the Input typed after the Keyword — empty when nothing was typed — and returns the
-Effects to perform. It may reach the network on its own; it may never touch the machine.
+`run` receives the Input typed after the Keyword (empty when nothing was typed) and returns the
+Effects to perform. It may reach the network on its own, but it never touches the machine.
 
-Two constructors because there is no synchronous HTTP on this target. Write `Script` unless you
+There are two constructors because HTTP on this target is asynchronous. Write `Script` unless you
 [reach the network](/guide/fetching).
 
 ## `empty_context`
 
-The Context a Script sees when it declared no Needs. There for tests.
+The Context a Script sees when it declared no Needs. It exists for tests.
 
 ```gleam
 pub fn empty_context() -> Context
@@ -109,5 +108,5 @@ pub fn empty_context() -> Context
 pub fn script() -> Script
 ```
 
-The registry finds a Script by file name and nothing else, so the function name and its visibility
-are not yours to change.
+The registry finds a Script by its file name alone and calls this function, so keep its name and
+keep it public.

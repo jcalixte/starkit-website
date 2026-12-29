@@ -21,6 +21,5 @@ bun = "/Users/you/.bun/bin/bun"
 
 ## Keeping your Scripts
 
-They are ordinary files in an ordinary Gleam project. `git init` in `~/.starkit` works, and the
-Shelf-owned files being overwritten on install shows up as a diff you can read rather than a
-surprise.
+They are ordinary files in an ordinary Gleam project, so you can `git init` in `~/.starkit`. When an
+install overwrites the Shelf's files, you then see it as a diff.

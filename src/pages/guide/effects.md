@@ -1,27 +1,26 @@
 # The Effects
 
-An **Effect** is something a Script asks the Shelf to do. Every one of them is performed by the
-Shelf, in the order you listed them.
+An **Effect** is something a Script asks the Shelf to do. The Shelf performs them in the order you
+list them.
 
-| Effect             | Does                                                                                                | Worth knowing                                                                                                                                          |
-| ------------------ | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Open(app:)`       | Brings an application to the front, launching it if needed                                          | Takes the displayed name or the bundle name: `Calculatrice` or `Calculator` both work                                                                  |
+| Effect             | Does                                                                                                | Worth knowing                                                                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Open(app:)`       | Brings an application to the front, launching it if needed                                          | Takes the displayed name or the bundle name: `Calculatrice` or `Calculator` both work                                                                                   |
 | `Browse(url:)`     | Hands a URL to whatever registered its scheme                                                       | A whole URL, scheme and all: `https://…`, `obsidian://`, `mailto:`. An application by name is an `Open`, and a string without a scheme is a Refusal rather than a guess |
-| `Kill(app:)`       | Terminates it immediately                                                                           | Never asks, never lets it save. Same two spellings accepted                                                                                            |
-| `Copy(text:)`      | Puts the text on the clipboard                                                                      | Types nothing anywhere, so it does not care what was in front. Reach for it when the result is worth keeping and there is nowhere to put it             |
-| `Paste(text:)`     | Puts the text on the clipboard, restores focus to the application you came from, and synthesises ⌘V | The text stays on the clipboard afterwards, so it can be pasted again by hand                                                                          |
-| `Notify(message:)` | Shows a message in the bar while it is still on screen                                              | Not a system notification, and the only way a Script reports anything, failure included                                                                |
+| `Kill(app:)`       | Terminates it immediately                                                                           | The application gets no chance to save. Both spellings work here too                                                                                                    |
+| `Copy(text:)`      | Puts the text on the clipboard                                                                      | Leaves the frontmost application alone. Use it when the result is worth keeping and there is nowhere to put it                                                          |
+| `Paste(text:)`     | Puts the text on the clipboard, restores focus to the application you came from, and synthesises ⌘V | The text stays on the clipboard afterwards, so it can be pasted again by hand                                                                                           |
+| `Notify(message:)` | Shows a message in the bar while it is still on screen                                              | Appears in the bar, not as a system notification. It is how a Script reports anything, failures included                                                                |
 
-`Paste` is the one that needs Accessibility, because synthesising ⌘V does. Nothing else does — a
-`Copy` writes the same clipboard without it — and the permission is requested the first time a
-Script uses `Paste`.
+`Paste` needs Accessibility because synthesising ⌘V does. macOS asks for it the first time a Script
+uses `Paste`. `Copy` writes the same clipboard without it.
 
-## Order is the semantics
+## Effects run in order
 
-The list goes out only once `run` has returned the whole of it. Once it has, the Shelf performs the
-Effects in order and there is no way back — nothing comes back to the Script, so no Script can stop
-partway and offer you a list to choose from. An Effect the Shelf cannot perform stops the run there,
-leaving the ones before it done: everything after it was decided on the assumption that it happened.
+The Shelf performs the Effects only after `run` has returned the full list. Nothing goes back to the
+Script, so a Script cannot pause halfway to offer you a choice. If the Shelf cannot perform an
+Effect, the run stops there. The Effects before it stay done, and the ones after it are skipped,
+because they were decided on the assumption that it happened.
 
 That also means a Script must survive its own run. The seeded `clean` keeps Starkit on an
 `untouchable` list for exactly this reason: a `Kill` aimed at Starkit would end the process partway
@@ -34,12 +33,13 @@ const untouchable = ["Starkit"]
 
 ## Returning nothing
 
-`[]` is a legitimate answer. It performs nothing and says nothing — the seeded `work.gleam` ships
+`[]` is a valid answer: the Shelf performs nothing and shows nothing. The seeded `work.gleam` ships
 that way until you fill it in.
 
 ## Failure is a Notify
 
-There is no error channel. A Script that cannot do what it was asked says so:
+Scripts have no error channel. A Script that cannot do what it was asked reports it with a
+`Notify`:
 
 ```gleam
 case video_id(input) {
@@ -52,9 +52,9 @@ case video_id(input) {
 trace as the detail, and no Effect is performed. That is a worse report than a sentence you wrote,
 so write the sentence.
 
-## The table is the whole list
+## When an Effect is missing
 
-And there is no escape hatch standing in for a word that is not on it. A Script that needs a new
-capability gets a new word in the Vocabulary, which is a design decision — the smallness is the
-property being defended, so the bar is several Scripts wanting the same missing word, not one. See
+The six in the table are all there are, and a Script has no way around them. A new capability means
+a new word in the Vocabulary, which is a design decision. Keeping the Vocabulary small is the point,
+so a word gets added when several Scripts need it. See
 [limits](/reference/limits#when-the-vocabulary-is-not-enough).

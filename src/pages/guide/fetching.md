@@ -1,8 +1,8 @@
 # Reaching the network
 
-A Script owns the network; the Shelf owns the machine and never fetches on your behalf. There is no
-synchronous HTTP on this target, so a Script that reads the network is `Fetching` and answers with a
-promise.
+Network requests are the Script's job. The Shelf handles the machine and does not fetch for you.
+HTTP on this target is asynchronous, so a Script that reads the network is built with `Fetching` and
+returns a promise.
 
 ```gleam
 import gleam/fetch
@@ -32,10 +32,10 @@ fn decide(input: String) -> Promise(List(Effect)) {
 }
 ```
 
-The Shelf awaits it and is otherwise indifferent: the same Effects arrive, under the same 5 s
-deadline as any other Script. A fetch that never returns is what that deadline is for.
+The Shelf awaits the promise, then performs the Effects as it would for any other Script, under the
+same 5 s deadline. That deadline is what stops a fetch that never returns.
 
-## Every failure becomes a sentence
+## Turn every failure into a sentence
 
 A `Notify` in the bar is the only place a failure can be shown, so a status code and a decode error
 both have to be turned into something a person can read. `link.gleam` and `youtube.gleam` both do
@@ -64,21 +64,21 @@ fn decide(input: String) -> Promise(List(Effect)) {
 }
 ```
 
-Note the shape: the functions that can fail return `Result(_, String)`, where the error _is_ the
-sentence. Nothing has to be phrased twice.
+The functions that can fail return `Result(_, String)`, and the error string is the message the bar
+shows, so each failure is phrased once.
 
-## https and nothing else
+## Use https
 
-`link.gleam` refuses cleartext, and the reason generalises. A title read over http is a title
-anything between you and the server can choose, and it is pasted into a note verbatim and trusted
-from then on — nothing downstream can tell a page's own heading from one inserted on the way.
+`link.gleam` refuses plain http, and the reason applies to any Script. Over http, anything between
+you and the server can rewrite the title. `link` pastes it into a note verbatim, and nothing
+downstream can tell a page's own heading from one inserted on the way.
 
 ## Reading JSON back
 
-`youtube.gleam` asks oEmbed rather than scraping the watch page: a documented endpoint answering
-JSON with no key, so the title arrives decoded rather than extracted from HTML. `gleam/json` and
+`youtube.gleam` asks oEmbed instead of scraping the watch page. oEmbed is a documented endpoint that
+answers JSON without an API key, so the title arrives decoded instead of extracted from HTML. `gleam/json` and
 `gleam/dynamic/decode` are both available for that.
 
 Prefer a documented endpoint when one exists. Scanning HTML gets some pages wrong, and the pages it
 gets wrong are pinned in `link.gleam`'s test suite rather than fixed, because fixing them means an
-HTML parser — a new dependency, and an [ask first](/reference/imports#adding-a-dependency).
+HTML parser, which is a new dependency and an [ask first](/reference/imports#adding-a-dependency).

@@ -5,9 +5,9 @@ Starkit is a desktop bar for running your own Gleam scripts. ⌃⌘K summons it,
 
 This site is about writing them. It is the same text as
 [`seed/SCRIPTING.md`](https://github.com/jcalixte/starkit/blob/main/seed/SCRIPTING.md), which is
-vendored to `~/.starkit/SCRIPTING.md` beside the Scripts it describes. The compile-checked truth is
-[`src/starkit.gleam`](https://github.com/jcalixte/starkit/blob/main/seed/src/starkit.gleam); where
-this site and that module disagree, the module wins.
+vendored to `~/.starkit/SCRIPTING.md` beside the Scripts it describes. When this site and
+[`src/starkit.gleam`](https://github.com/jcalixte/starkit/blob/main/seed/src/starkit.gleam)
+disagree, trust the module: the compiler checks it.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ this site and that module disagree, the module wins.
 
 ## Get it
 
-From the tap, which installs a notarized build and needs nothing else run:
+From the tap, which installs a notarized build:
 
 ```sh
 brew install --cask jcalixte/tap/starkit
@@ -29,33 +29,33 @@ Scripts, builds them, and turns on Start at Login.
 
 ## First launch
 
-Starkit lives in the menu bar, and the icon turns red when something is wrong — a build that fails
-says so immediately, instead of waiting for you to try running something.
+Starkit lives in the menu bar. Its icon turns red when something is wrong, so a failing build shows
+up right away rather than the next time you run a Script.
 
-- **Accessibility** is requested the first time a Script uses `Paste`, because synthesising ⌘V needs
-  it. Nothing else does, `Copy` included. System Settings → Privacy & Security → Accessibility →
-  Starkit.
-- **Start at Login** is turned on once by the app itself, and can be toggled from the menu
-  afterwards.
+The first time a Script uses `Paste`, macOS asks you to grant Accessibility, because synthesising ⌘V
+needs it. `Copy` works without it. The setting is under System Settings → Privacy & Security →
+Accessibility → Starkit.
 
-The chord is ⌃⌘K and cannot be changed. It races Script Kit, Raycast and Alfred, and the loser
-registers nothing without saying so — quit the other one.
+The app turns Start at Login on once. Toggle it from the menu afterwards.
+
+The chord is ⌃⌘K and cannot be changed. If Script Kit, Raycast or Alfred holds the same chord, one
+of them fails to register it without any warning. When ⌃⌘K does nothing, quit the other launcher.
 
 ## What is already there
 
-Five Scripts are seeded on install, and they are yours from that moment: seeded once, never
-overwritten by a later install.
+Five Scripts are seeded on install. They are yours from then on: a later install never overwrites
+them.
 
 | Keyword         | Does                                                              |
 | --------------- | ----------------------------------------------------------------- |
 | `link`          | Reads a URL's `h1` and pastes `[Title](url)`                      |
 | `youtube`, `yt` | Turns a YouTube link into the note a video gets written down as   |
 | `clean`         | Kills every running application except the ones on your keep list |
-| `work`          | Opens your working day — ships empty, fill it in yourself         |
+| `work`          | Opens your working day. It ships empty for you to fill in         |
 | `personal`      | The same, for everything else                                     |
 
-`link.gleam` and `youtube.gleam` are the two worth reading before you write anything: both reach the
-network, and both turn every failure into a sentence.
+Read `link.gleam` and `youtube.gleam` before you write anything. Both reach the network and turn
+every failure into a readable message.
 
 ## Using the bar
 

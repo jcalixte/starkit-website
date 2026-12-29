@@ -1,6 +1,6 @@
 # Reference
 
-Four pages the Guide keeps pointing at.
+The Guide links to these four pages.
 
 - [The Vocabulary](/reference/vocabulary): every type and constructor a Script may name.
 - [What you can import](/reference/imports): the packages already vendored into `~/.starkit`.

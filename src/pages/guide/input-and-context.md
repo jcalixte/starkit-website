@@ -1,20 +1,19 @@
 # Input and Context
 
-Two channels, and both are declared in the Manifest instead of discovered at run time, because the
-bar has to know before your code runs.
+A Script receives data through two channels. Both are declared in the Manifest rather than
+discovered at run time, because the bar needs to know about them before your code runs.
 
 ## The Input
 
-The **Input** is the text typed after the Keyword. Which of the two you get is `asks`:
+The **Input** is the text typed after the Keyword. The `asks` field decides how the bar collects it:
 
 | `asks`                     | In the bar                                                                      | `run` receives                                             |
 | -------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `Decides`                  | No stage. Runs on the first ↩                                                   | `""`, unless someone typed a line after the Keyword anyway |
+| `Decides`                  | Runs on the first ↩, with no stage                                              | `""`, unless someone typed a line after the Keyword anyway |
 | `Asks(for: "YouTube URL")` | A stage carrying that question, Seeded from the clipboard and arriving selected | What was in the field                                      |
 
-`Asks` labels are questions in the bar's own voice, so `Asks(for: "YouTube URL")` reads as one in
-the place a person is about to answer it. Seeding from the clipboard means accepting what you just
-copied is one keystroke.
+Write an `Asks` label as the question the bar puts to you. The stage is seeded from the clipboard,
+so accepting what you just copied takes one keystroke.
 
 Typing the Input on the Keyword's own line (`youtube <url>`) skips the stage, so an `Asks` Script
 must still handle an empty one:
@@ -31,7 +30,7 @@ run: fn(input, _context) {
 ## The Context
 
 The **Context** is what the Shelf gathered for the **Needs** you declared. Scripts cannot read the
-machine themselves. One slice exists:
+machine themselves. There is one slice:
 
 | Need          | Field                  | Holds                                                                                                                 |
 | ------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -58,11 +57,11 @@ pub fn script() -> Script {
 
 ## Names are what the machine displays
 
-`context.running_apps` holds what each application calls itself on _this_ machine. Case and
-surrounding spaces are safe to ignore; the language is not. A keep list saying `Calculator` spares
+`context.running_apps` holds what each application calls itself on _this_ machine. You can ignore
+case and surrounding spaces, but not the language. A keep list saying `Calculator` spares
 nothing on a French Mac, where the list says `Calculatrice`.
 
-`clean` compares whole names, trimmed and lowercased, and nothing looser:
+`clean` compares whole names after trimming and lowercasing them:
 
 ```gleam
 fn same_application(one: String, other: String) -> Bool {
@@ -74,6 +73,6 @@ fn normalise(name: String) -> String {
 }
 ```
 
-Both allowances lean the same way — they make keeping more likely, never less — which is the only
-direction an irreversible Effect may be forgiving in. Prefix or substring matching would also mean
-nobody can say in advance what a keep list keeps.
+Both allowances can only make `clean` keep more applications, and an irreversible Effect should be
+forgiving in that direction alone. Prefix or substring matching would also make it impossible to say
+in advance what a keep list keeps.
