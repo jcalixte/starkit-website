@@ -48,8 +48,8 @@ case video_id(input) {
 ```
 
 `panic`, `todo` and an unhandled crash all become a **Refusal** naming the Script, with the stack
-trace as the detail, and no Effect is performed. That is a worse report than a sentence you wrote,
-so write the sentence.
+trace as the detail, and no Effect is performed. A stack trace tells the user less than a `Notify`
+written for them.
 
 ## When an Effect is missing
 
